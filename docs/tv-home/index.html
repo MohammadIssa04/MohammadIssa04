@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV Home demo · Mohammad Issa</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; background:#05070c; color:#fff; font-family:"Segoe UI",system-ui,Arial,sans-serif; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; padding:20px }
+  .tv { width:min(1100px,96vw); aspect-ratio:16/9; border-radius:18px; padding:12px; background:linear-gradient(#1a1a1a,#0c0c0c); box-shadow:0 30px 90px rgba(0,0,0,.8), 0 0 120px -30px var(--a,#7c3aed), inset 0 0 0 2px #262626; position:relative; transition:box-shadow 1s }
+  .tv::after { content:""; position:absolute; bottom:4px; left:50%; width:6px; height:6px; margin-left:-3px; border-radius:50%; background:#ef4444; box-shadow:0 0 6px #ef4444 }
+  .screen { position:relative; width:100%; height:100%; border-radius:8px; overflow:hidden; overflow:clip; background:#070912; container-type:inline-size }
+  .bgart { position:absolute; inset:-10%; background-size:cover; background-position:center; filter:blur(50px) saturate(1.4); opacity:.45; transition:background-image 1s; transform:scale(1.1) }
+  .shade { position:absolute; inset:0; background:linear-gradient(180deg,rgba(5,7,12,.25),rgba(5,7,12,.85)) }
+  .home, .player { position:absolute; inset:0; padding:4cqw 4.5cqw; transition:opacity .5s, transform .5s }
+  .hidden { opacity:0; pointer-events:none; transform:scale(1.03) }
+  .date { font-size:1.5cqw; opacity:.8 }
+  .clock { font-size:8.5cqw; font-weight:300; letter-spacing:-.2cqw; line-height:1 }
+  .greet { font-size:1.9cqw; margin-top:.8cqw }
+  .np { position:absolute; right:4.5cqw; top:4cqw; width:40cqw; background:rgba(255,255,255,.08); backdrop-filter:blur(14px); border-radius:1.6cqw; padding:1.4cqw; display:flex; gap:1.4cqw; cursor:pointer; border:.15cqw solid rgba(255,255,255,.08) }
+  .np img { width:9cqw; height:9cqw; border-radius:1cqw; flex:none; box-shadow:0 1cqw 2cqw rgba(0,0,0,.5) }
+  .np h3 { margin:0; font-size:1.7cqw } .np p { margin:.3cqw 0 0; font-size:1.2cqw; opacity:.7 }
+  .bar { height:.35cqw; background:rgba(255,255,255,.15); border-radius:1cqw; margin-top:.9cqw; overflow:hidden } .bar i { display:block; height:100%; width:0; background:#fff }
+  .mini { margin-top:.8cqw; font-size:1.25cqw; opacity:.95; min-height:1.6cqw; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+  .rows { position:absolute; left:4.5cqw; right:4.5cqw; bottom:3.5cqw }
+  .label { font-size:1.3cqw; opacity:.7; margin:1.6cqw 0 .8cqw }
+  .row { display:flex; gap:1.3cqw }
+  .tile { flex:1; border-radius:1.2cqw; font-size:1.6cqw; font-weight:600; padding:2cqw; background:rgba(255,255,255,.08); border:.2cqw solid transparent; cursor:pointer; transition:transform .15s, background .15s, box-shadow .15s; text-align:center }
+  .tile.album { padding:0; aspect-ratio:1; overflow:hidden; position:relative; background:#111 }
+  .tile.album img { width:100%; height:100%; display:block }
+  .tile.album span { position:absolute; left:0; right:0; bottom:0; padding:.5cqw; font-size:1cqw; font-weight:600; background:linear-gradient(transparent,rgba(0,0,0,.8)); text-align:left }
+  .tile.album.playing::after { content:"♪"; position:absolute; top:.4cqw; right:.6cqw; font-size:1.4cqw; text-shadow:0 0 .6cqw #000 }
+  .tile.focus { transform:scale(1.08); background:rgba(255,255,255,.95); color:#111; border-color:#fff; box-shadow:0 1cqw 3cqw rgba(0,0,0,.6) }
+  .tile.album.focus { color:#fff }
+  .player { display:flex; flex-direction:column; align-items:center; justify-content:center }
+  .ptop { display:flex; gap:3cqw; align-items:center; width:82cqw }
+  .ptop img { width:15cqw; height:15cqw; border-radius:1.4cqw; box-shadow:0 1.5cqw 4cqw rgba(0,0,0,.6); transition:transform .3s }
+  .ptop img.beat { transform:scale(1.03) }
+  .ptop h2 { margin:0; font-size:3cqw } .ptop p { margin:.4cqw 0 0; font-size:1.5cqw; opacity:.7 }
+  .ptop .bar { width:50cqw; height:.5cqw; margin-top:1.6cqw }
+  .times { display:flex; justify-content:space-between; width:50cqw; font-size:1.1cqw; opacity:.7; margin-top:.4cqw }
+  .lyrics { margin-top:1.8cqw; height:10.5cqw; overflow:hidden; width:82cqw; text-align:center; -webkit-mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent); mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent) }
+  .lyrics div { transition:transform .6s }
+  .lyrics p { margin:0; height:3.5cqw; line-height:3.5cqw; font-size:1.9cqw; opacity:.35; transition:opacity .4s, font-size .4s }
+  .lyrics p.on { opacity:1; font-size:2.5cqw; font-weight:700 }
+  .ctrls { display:flex; gap:1.6cqw; margin-top:.8cqw; align-items:center }
+  .ctrls button { width:4.6cqw; height:4.6cqw; border-radius:50%; border:0; background:rgba(255,255,255,.12); color:#fff; font-size:1.8cqw; cursor:pointer }
+  .ctrls button.main { background:#fff; color:#111; width:5.4cqw; height:5.4cqw }
+  .ctrls input { width:12cqw; accent-color:#fff }
+  .vol { position:absolute; right:3cqw; top:50%; transform:translate(260%,-50%); width:4.5cqw; padding:1.2cqw 0; border-radius:3cqw; background:rgba(15,15,20,.85); backdrop-filter:blur(8px); display:flex; flex-direction:column; align-items:center; gap:1cqw; transition:transform .3s }
+  .vol.show { transform:translate(0,-50%) }
+  .vol .track { width:.8cqw; height:20cqw; border-radius:1cqw; background:rgba(255,255,255,.2); position:relative; overflow:hidden }
+  .vol .track i { position:absolute; left:0; right:0; bottom:0; background:#fff; border-radius:1cqw; transition:height .15s }
+  .vol b { font-size:1.3cqw } .vol .ic { font-size:1.6cqw }
+  .toast { position:absolute; left:50%; bottom:3cqw; transform:translateX(-50%); background:rgba(0,0,0,.75); padding:1cqw 2cqw; border-radius:3cqw; font-size:1.4cqw; opacity:0; transition:opacity .3s; white-space:nowrap }
+  .help { color:#9CA3AF; font-size:14px; text-align:center; line-height:1.7 }
+  .help a { color:#A78BFA } kbd { background:#1f2937; border-radius:4px; padding:1px 6px; color:#e5e7eb }
+</style>
+</head>
+<body>
+<div class="tv"><div class="screen" id="screen">
+  <div class="bgart" id="bgart"></div><div class="shade"></div>
+  <section class="home" id="home">
+    <div class="date" id="date"></div>
+    <div class="clock" id="clock"></div>
+    <div class="greet" id="greet"></div>
+    <div class="np" id="np"><img id="c1" alt=""><div style="flex:1;min-width:0"><h3 id="t1"></h3><p id="a1"></p><div class="bar"><i id="b1"></i></div><div class="mini" id="m1"></div></div></div>
+    <div class="rows">
+      <div class="row" id="r1"><div class="tile" data-act="music">Music</div><div class="tile" data-act="video">Jellyfin</div><div class="tile" data-act="shuffle">Shuffle</div><div class="tile" data-act="vol">Volume</div></div>
+      <div class="label">Albums</div>
+      <div class="row" id="r2"></div>
+    </div>
+  </section>
+  <section class="player hidden" id="player">
+    <div class="ptop"><img id="c2" alt=""><div><h2 id="t2"></h2><p id="a2"></p><div class="bar"><i id="b2"></i></div><div class="times"><span id="tc"></span><span id="tl"></span></div></div></div>
+    <div class="lyrics"><div id="ly"></div></div>
+    <div class="ctrls"><button id="back" title="Back">&#8592;</button><button id="prev" title="Previous">&#9198;</button><button class="main" id="pp" title="Play/Pause">&#10074;&#10074;</button><button id="next" title="Next">&#9197;</button><button id="mute" title="Mute">&#128266;</button><input id="vs" type="range" min="0" max="100" value="60" title="Volume"></div>
+  </section>
+  <div class="vol" id="vol"><span class="ic" id="vic">&#128266;</span><div class="track"><i id="vbar"></i></div><b id="vnum"></b></div>
+  <div class="toast" id="toast"></div>
+</div></div>
+<p class="help">Remote: <kbd>&larr;</kbd><kbd>&uarr;</kbd><kbd>&rarr;</kbd><kbd>&darr;</kbd> + <kbd>Enter</kbd> · <kbd>+</kbd>/<kbd>-</kbd> volume · <kbd>M</kbd> mute · <kbd>Space</kbd> play/pause · <kbd>Esc</kbd> back. Or just click and scroll on the screen to change volume.<br>
+<a href="../">Playground</a> · A browser demo of <a href="https://github.com/MohammadIssa04/tv-home">TV Home</a>, my Android TV home screen. All songs, artists and lyrics here are made up for the demo.</p>
+<script>
+const songs = [
+  { t:'Night Drive', a:'Neon Avenue', c:'night-drive', col:'#db2777', bpm:112, root:57, prog:[0,-4,-2,-5], len:48, ly:[
+    'Engine humming, city lights','Every window burning bright','Nowhere to be, nowhere to run','Just me, the road and the radio on',
+    'Turn it up, turn it up','Let the night roll on','Turn it up, turn it up','Till the morning comes'] },
+  { t:'Golden Hour', a:'The Sunday Bakers', c:'golden-hour', col:'#f97316', bpm:92, root:60, prog:[0,5,-3,-5], len:44, ly:[
+    'Sun is sinking slow','Painting everything gold','Kitchen smells like bread','Stories being told',
+    'Stay a little longer','The day is almost done','Stay a little longer','In the golden sun'] },
+  { t:'Blue Static', a:'Channel 3', c:'blue-static', col:'#22d3ee', bpm:124, root:62, prog:[0,-2,-4,-2], len:44, ly:[
+    'Static on the screen tonight','Blue glow in the dark','Every channel says the same','Follow your heart',
+    'Switch it off and switch it on','Find a better song','Switch it off and switch it on','Sing it all night long'] },
+  { t:'Corner Shop', a:'Price Tag Club', c:'corner-shop', col:'#f472b6', bpm:120, root:64, prog:[0,-5,-3,2], len:44, ly:[
+    'Bananas on the shelf','Music on the speaker','Seven kronor for the potatoes','Nothing could be sweeter',
+    'Ring it up, ring it up','Everybody knows your name','Ring it up, ring it up','Come back again'] },
+  { t:'Server Lights', a:'Blinking Green', c:'server-lights', col:'#22c55e', bpm:100, root:55, prog:[0,3,-2,5], len:44, ly:[
+    'Green lights in the dark','Fans singing low','Twenty little services','Keeping the house aglow',
+    'Uptime, uptime','All night long','Uptime, uptime','Nothing going wrong'] },
+  { t:'Paper Planes', a:'Midnight Atlas', c:'paper-planes', col:'#8b5cf6', bpm:84, root:59, prog:[0,-4,1,-2], len:44, ly:[
+    'Folded from a letter','Thrown into the sky','Carrying the little things','We never said goodbye',
+    'Fly, fly away','Over every town','Fly, fly away','Before the sun goes down'] },
+];
+songs.forEach(s => { s.img = 'covers/' + s.c + '.svg'; s.times = s.ly.map((_, i) => i * s.len / s.ly.length); });
+const $ = id => document.getElementById(id);
+let si = 0, pos = 0, playing = true, last = performance.now(), view = 'home', fi = 0, vol = 60, muted = false, volTimer;
+
+// album row
+songs.forEach((s, i) => { const d = document.createElement('div'); d.className = 'tile album'; d.dataset.song = i; d.innerHTML = `<img src="${s.img}" alt=""><span>${s.t}</span>`; $('r2').appendChild(d); });
+const tiles = [...document.querySelectorAll('.tile')];
+const r1n = 4;
+
+function setSong(i) {
+  si = (i + songs.length) % songs.length; pos = 0; const s = songs[si];
+  $('screen').style.setProperty('--a', s.col); document.querySelector('.tv').style.setProperty('--a', s.col);
+  $('bgart').style.backgroundImage = `url(${s.img})`;
+  $('c1').src = $('c2').src = s.img;
+  $('t1').textContent = $('t2').textContent = s.t; $('a1').textContent = $('a2').textContent = s.a;
+  $('ly').innerHTML = s.ly.map(l => `<p>${l}</p>`).join('');
+  document.querySelectorAll('.album').forEach(el => el.classList.toggle('playing', +el.dataset.song === si));
+  bar = 0;
+}
+function toast(m) { const t = $('toast'); t.textContent = m; t.style.opacity = 1; clearTimeout(t._h); t._h = setTimeout(() => t.style.opacity = 0, 1600); }
+function focus(i) { fi = (i + tiles.length) % tiles.length; tiles.forEach((t, k) => t.classList.toggle('focus', k === fi)); }
+function show(v) { view = v; $('home').classList.toggle('hidden', v !== 'home'); $('player').classList.toggle('hidden', v !== 'player'); }
+function setVol(v, quiet) {
+  vol = Math.max(0, Math.min(100, Math.round(v))); if (vol > 0) muted = false;
+  const eff = muted ? 0 : vol;
+  $('vbar').style.height = eff + '%'; $('vnum').textContent = eff; $('vs').value = eff;
+  const ic = eff === 0 ? '&#128263;' : eff < 40 ? '&#128264;' : eff < 75 ? '&#128265;' : '&#128266;';
+  $('vic').innerHTML = $('mute').innerHTML = ic;
+  if (master) master.gain.setTargetAtTime(eff / 100 * 1.1, ac.currentTime, .05);
+  if (!quiet) { $('vol').classList.add('show'); clearTimeout(volTimer); volTimer = setTimeout(() => $('vol').classList.remove('show'), 1500); }
+}
+function act(t) {
+  if (t.dataset.song) { setSong(+t.dataset.song); show('player'); return; }
+  const a = t.dataset.act;
+  if (a === 'music') show('player');
+  else if (a === 'video') toast('Jellyfin lives on my home server, so here you get music');
+  else if (a === 'shuffle') { setSong(Math.floor(Math.random() * songs.length)); toast('Shuffling: ' + songs[si].t); }
+  else if (a === 'vol') setVol(vol >= 100 ? 20 : vol + 20);
+}
+tiles.forEach((t, k) => { t.onmouseenter = () => focus(k); t.onclick = () => { focus(k); act(t); }; });
+$('np').onclick = () => show('player');
+$('back').onclick = () => show('home');
+$('prev').onclick = () => setSong(pos > 3 ? si : si - 1);
+$('next').onclick = () => setSong(si + 1);
+$('pp').onclick = () => { playing = !playing; $('pp').innerHTML = playing ? '&#10074;&#10074;' : '&#9654;'; };
+$('mute').onclick = () => { muted = !muted; setVol(vol); };
+$('vs').oninput = e => setVol(+e.target.value, true);
+$('screen').addEventListener('wheel', e => { e.preventDefault(); startAudio(); setVol(vol + (e.deltaY < 0 ? 5 : -5)); }, { passive:false });
+document.addEventListener('keydown', e => {
+  startAudio();
+  if (e.key === '+' || e.key === '=' || e.key === 'AudioVolumeUp') { setVol(vol + 5); return; }
+  if (e.key === '-' || e.key === 'AudioVolumeDown') { setVol(vol - 5); return; }
+  if (e.key === 'm' || e.key === 'M') { muted = !muted; setVol(vol); return; }
+  if (e.key === 'Escape' || e.key === 'Backspace') { show('home'); return; }
+  if (e.key === ' ') { e.preventDefault(); $('pp').click(); return; }
+  if (view === 'player') { if (e.key === 'ArrowRight') setSong(si + 1); if (e.key === 'ArrowLeft') setSong(si - 1); if (e.key === 'ArrowUp') setVol(vol + 5); if (e.key === 'ArrowDown') setVol(vol - 5); return; }
+  e.preventDefault();
+  const top = fi < r1n;
+  if (e.key === 'ArrowRight') focus(fi + 1);
+  if (e.key === 'ArrowLeft') focus(fi - 1);
+  if (e.key === 'ArrowDown' && top) focus(r1n + Math.round(fi / (r1n - 1) * (songs.length - 1)));
+  if (e.key === 'ArrowUp' && !top) focus(Math.round((fi - r1n) / (songs.length - 1) * (r1n - 1)));
+  if (e.key === 'Enter') act(tiles[fi]);
+});
+
+// little synth band: bass, chords, arpeggio, hi-hat, kick
+let ac = null, master, analyser, nextT = 0, step = 0, bar = 0, noise;
+function startAudio() {
+  if (ac) return;
+  try {
+    ac = new AudioContext(); master = ac.createGain(); analyser = ac.createAnalyser(); analyser.fftSize = 128;
+    master.connect(analyser).connect(ac.destination); nextT = ac.currentTime + .05;
+    noise = ac.createBuffer(1, ac.sampleRate * .2, ac.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    setVol(vol, true);
+  } catch (e) {}
+}
+document.addEventListener('pointerdown', startAudio);
+const f = n => 440 * Math.pow(2, (n - 69) / 12);
+function tone(n, t, dur, type, g) { const o = ac.createOscillator(), a = ac.createGain(); o.type = type; o.frequency.value = f(n); a.gain.setValueAtTime(.0001, t); a.gain.exponentialRampToValueAtTime(g, t + .015); a.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(a).connect(master); o.start(t); o.stop(t + dur + .05); }
+function hat(t) { const s = ac.createBufferSource(), h = ac.createBiquadFilter(), a = ac.createGain(); s.buffer = noise; h.type = 'highpass'; h.frequency.value = 7000; a.gain.setValueAtTime(.08, t); a.gain.exponentialRampToValueAtTime(.0001, t + .05); s.connect(h).connect(a).connect(master); s.start(t); s.stop(t + .06); }
+function kick(t) { const o = ac.createOscillator(), a = ac.createGain(); o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(40, t + .12); a.gain.setValueAtTime(.18, t); a.gain.exponentialRampToValueAtTime(.0001, t + .15); o.connect(a).connect(master); o.start(t); o.stop(t + .22); }
+function schedule() {
+  if (!ac || !playing) { if (ac) nextT = ac.currentTime + .05; return; }
+  const s = songs[si], sixteenth = 60 / s.bpm / 4;
+  while (nextT < ac.currentTime + .15) {
+    const st = step % 16, ch = s.root + s.prog[bar % 4];
+    if (st % 4 === 0) kick(nextT);
+    if (st % 2 === 1) hat(nextT);
+    if (st === 0 || st === 8) tone(ch - 12, nextT, sixteenth * 7, 'triangle', .025);
+    if (st === 0) [0, 4, 7].forEach(k => tone(ch + k, nextT, sixteenth * 15, 'sine', .025));
+    if (st % 2 === 0) tone(ch + [0, 7, 12, 16, 12, 7, 4, 7][(st / 2) % 8], nextT, sixteenth * 1.8, 'triangle', .04);
+    nextT += sixteenth; step++; if (step % 16 === 0) bar++;
+  }
+}
+
+const mmss = x => Math.floor(x / 60) + ':' + String(Math.floor(x % 60)).padStart(2, '0');
+function tick(now) {
+  const dt = (now - last) / 1000; last = now;
+  if (playing) { pos += dt; if (pos >= songs[si].len) setSong(si + 1); }
+  const s = songs[si], p = pos / s.len * 100;
+  $('b1').style.width = $('b2').style.width = p + '%';
+  $('tc').textContent = mmss(pos); $('tl').textContent = mmss(s.len);
+  let li = 0; s.times.forEach((t, k) => { if (pos >= t) li = k; });
+  $('m1').textContent = '♪ ' + s.ly[li];
+  [...$('ly').children].forEach((el, k) => el.classList.toggle('on', k === li));
+  const lh = $('ly').firstChild ? $('ly').firstChild.offsetHeight : 0;
+  $('ly').style.transform = `translateY(${-(li - 1) * lh}px)`;
+  const d = new Date();
+  $('clock').textContent = d.toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit' });
+  $('date').textContent = d.toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long' });
+  const h = d.getHours(); $('greet').textContent = h < 5 ? 'Good night' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+  schedule();
+  requestAnimationFrame(tick);
+}
+setSong(0); setVol(60, true); focus(0); requestAnimationFrame(tick);
+</script>
+</body>
+</html>

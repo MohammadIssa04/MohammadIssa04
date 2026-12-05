@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store Screen Ad Maker · Mohammad Issa</title>
+<meta name="description" content="Type a product and a price, and watch it turn into a store-screen ad.">
+<style>
+  :root { --pink:#DB2777; --deep:#9D174D; --ink:#111827; --bg:#0d1117; }
+  * { box-sizing:border-box }
+  body { margin:0; font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif; background:var(--bg); color:#E5E7EB; min-height:100vh; display:flex; flex-direction:column; align-items:center }
+  header { text-align:center; padding:28px 16px 8px }
+  h1 { margin:0; font-size:clamp(26px,5vw,40px); font-weight:800; letter-spacing:.5px }
+  h1 span { color:#F472B6 }
+  header p { margin:8px 0 0; color:#9CA3AF }
+  main { display:flex; gap:32px; flex-wrap:wrap; justify-content:center; align-items:flex-start; padding:20px 16px 40px; width:100%; max-width:1100px }
+  .tv { background:#111; padding:14px 14px 28px; border-radius:18px; box-shadow:0 20px 60px rgba(0,0,0,.6), inset 0 0 0 2px #222; position:relative }
+  .tv::after { content:""; position:absolute; bottom:10px; left:50%; width:8px; height:8px; margin-left:-4px; border-radius:50%; background:#22C55E; box-shadow:0 0 8px #22C55E }
+  canvas { display:block; width:min(360px,80vw); aspect-ratio:9/16; border-radius:6px; background:#000 }
+  .panel { width:min(420px,92vw); display:flex; flex-direction:column; gap:14px }
+  label { font-weight:700; font-size:14px; color:#F9A8D4 }
+  .row { display:flex; gap:8px }
+  input[type=text] { flex:1; font:inherit; font-size:20px; padding:14px 16px; border-radius:12px; border:2px solid #374151; background:#111827; color:#fff; outline:none }
+  input[type=text]:focus { border-color:var(--pink) }
+  button { font:inherit; font-weight:700; border:0; border-radius:12px; padding:12px 16px; cursor:pointer; background:var(--pink); color:#fff; transition:transform .1s }
+  button:active { transform:scale(.96) }
+  button.ghost { background:#1F2937; color:#E5E7EB }
+  .chips { display:flex; flex-wrap:wrap; gap:8px }
+  .chips button { background:#1F2937; color:#F9A8D4; font-size:14px; padding:8px 12px; border-radius:999px }
+  .hint { color:#9CA3AF; font-size:14px; line-height:1.5 }
+  .hint code { background:#1F2937; padding:2px 6px; border-radius:6px; color:#F9A8D4 }
+  footer { color:#6B7280; font-size:13px; padding:0 16px 30px; text-align:center }
+  footer a { color:#F472B6 }
+</style>
+</head>
+<body>
+<header>
+  <h1>Store Screen <span>Ad Maker</span></h1>
+  <p>Type a product and a price. Watch it go live on the "store TV".</p>
+</header>
+<main>
+  <div class="tv"><canvas id="c" width="720" height="1280"></canvas></div>
+  <div class="panel">
+    <label for="line">One line of text</label>
+    <div class="row">
+      <input id="line" type="text" value="tomatoes 29.90/kg" autocomplete="off" spellcheck="false">
+      <button id="go">Make ad</button>
+    </div>
+    <div class="chips" id="chips"></div>
+    <label>Your own photo (stays on your device)</label>
+    <div class="row">
+      <button class="ghost" id="pick">Choose photo</button>
+      <button class="ghost" id="save">Download image</button>
+      <input id="file" type="file" accept="image/*" hidden>
+    </div>
+    <p class="hint">
+      Try <code>potatoes 7</code>, <code>cucumber 2 for 20</code> or <code>coffee 39.90</code>.<br>
+      Add <code>/kg</code> for a price per kilo. Click the screen to replay.
+    </p>
+    <p class="hint">In the real store, this runs on a Raspberry Pi behind the TV and turns into a video ad.
+      This page is a small demo that runs only in your browser.</p>
+  </div>
+</main>
+<footer><a href="../">Playground</a> · Made by <a href="https://github.com/MohammadIssa04">Mohammad Issa</a> · Real project: <a href="https://github.com/MohammadIssa04/smart-store-screen">smart-store-screen</a></footer>
+<script>
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const W = cv.width, H = cv.height;
+const photos = {};
+for (const k of ['potatoes', 'tomatoes', 'cucumber']) { const im = new Image(); im.src = 'products/' + k + '.png'; photos[k] = im; }
+const alias = { potato:'potatoes', potatoes:'potatoes', tomato:'tomatoes', tomatoes:'tomatoes', cucumber:'cucumber', cucumbers:'cucumber' };
+let custom = null, ad = null, t0 = 0;
+
+function parse(line) {
+  const s = line.trim().replace(/\s+/g, ' ');
+  const kg = /\/\s*kg\b|\bkg\b/i.test(s);
+  const deal = s.match(/(\d+)\s*for\s*(\d+(?:[.,]\d+)?)/i);
+  const price = deal ? deal[2] : (s.match(/(\d+(?:[.,]\d{1,2})?)(?!.*\d)/) || [,''])[1];
+  let name = s.replace(/(\d+)\s*for\s*\d+(?:[.,]\d+)?/i, '').replace(/\d+(?:[.,]\d+)?/g, '').replace(/\/?\s*kg\b|\bkr\b/gi, '').trim();
+  name = name ? name[0].toUpperCase() + name.slice(1, 22) : 'Your product';
+  const key = alias[name.toLowerCase().split(' ')[0]];
+  return { name, price: price.replace(',', '.') || '?', unit: kg ? 'kr/kg' : 'kr', pre: deal ? deal[1] + ' for' : '', key };
+}
+
+function make() { ad = parse(document.getElementById('line').value); t0 = performance.now(); }
+const ease = x => 1 - Math.pow(1 - Math.min(Math.max(x, 0), 1), 3);
+const pop = x => { x = Math.min(Math.max(x, 0), 1); return x < .7 ? ease(x / .7) * 1.12 : 1.12 - .12 * ((x - .7) / .3); };
+const sparks = Array.from({ length: 26 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 2 + Math.random() * 4, p: Math.random() * 6 }));
+
+function draw(now) {
+  const t = (now - t0) / 1000;
+  const g = ctx.createRadialGradient(W / 2, H * .42, 50, W / 2, H * .45, H * .75);
+  g.addColorStop(0, '#F472B6'); g.addColorStop(1, '#9D174D');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.translate(W / 2, H * .38); ctx.rotate(now / 9000);
+  ctx.fillStyle = 'rgba(255,255,255,.08)';
+  for (let i = 0; i < 18; i++) { const a = i * Math.PI / 9; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(1600 * Math.cos(a), 1600 * Math.sin(a)); ctx.lineTo(1600 * Math.cos(a + .14), 1600 * Math.sin(a + .14)); ctx.fill(); }
+  ctx.restore();
+  for (const s of sparks) { ctx.globalAlpha = .5 + .5 * Math.sin(now / 400 + s.p); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(s.x, s.y, s.r * ctx.globalAlpha, 0, 7); ctx.fill(); }
+  ctx.globalAlpha = 1;
+  if (ad) {
+    const img = custom || (ad.key && photos[ad.key]);
+    const e1 = ease(t / .6);
+    if (img && img.complete && img.naturalWidth) {
+      const maxW = W * .86, maxH = H * .3, sc = Math.min(maxW / img.naturalWidth, maxH / img.naturalHeight);
+      const w = img.naturalWidth * sc, h = img.naturalHeight * sc;
+      ctx.globalAlpha = e1;
+      if (custom) { ctx.save(); ctx.beginPath(); ctx.roundRect(W / 2 - w / 2, H * .25 - h / 2 - 80 * (1 - e1), w, h, 36); ctx.clip(); }
+      ctx.drawImage(img, W / 2 - w / 2, H * .25 - h / 2 - 80 * (1 - e1), w, h);
+      if (custom) ctx.restore();
+      ctx.globalAlpha = 1;
+    }
+    const sc = pop((t - .35) / .5);
+    ctx.save(); ctx.translate(W / 2, H * .56); ctx.scale(sc, sc);
+    ctx.fillStyle = '#fff'; ctx.beginPath();
+    for (let i = 0; i < 64; i++) { const a = i / 64 * Math.PI * 2, r = i % 2 ? 190 : 205; ctx.lineTo(r * Math.cos(a), r * Math.sin(a)); }
+    ctx.fill();
+    ctx.setLineDash([10, 12]); ctx.lineWidth = 6; ctx.strokeStyle = '#DB2777'; ctx.beginPath(); ctx.arc(0, 0, 168, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#BE185D'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    if (ad.pre) { ctx.font = '800 44px "Segoe UI",Arial,sans-serif'; ctx.fillText(ad.pre, 0, -100); }
+    const big = ad.price.length <= 2 ? 170 : ad.price.length <= 4 ? 120 : 92;
+    ctx.font = `900 ${big}px "Arial Black","Segoe UI",Arial,sans-serif`; ctx.fillText(ad.price, 0, ad.pre ? 10 : -6);
+    ctx.font = '700 44px "Segoe UI",Arial,sans-serif'; ctx.fillText(ad.unit, 0, 110);
+    ctx.restore();
+    const e2 = ease((t - .8) / .5);
+    ctx.globalAlpha = e2;
+    ctx.font = '900 92px "Arial Black","Segoe UI",Arial,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const tw = Math.min(ctx.measureText(ad.name).width + 90, W - 40);
+    ctx.fillStyle = '#FFF1F7'; ctx.beginPath(); ctx.roundRect(W / 2 - tw / 2, H * .8 - 70 + 40 * (1 - e2), tw, 140, 70); ctx.fill();
+    ctx.fillStyle = '#BE185D'; ctx.fillText(ad.name, W / 2, H * .8 + 40 * (1 - e2), W - 100);
+    ctx.globalAlpha = 1;
+  }
+  requestAnimationFrame(draw);
+}
+
+const ex = ['potatoes 7', 'tomatoes 29.90/kg', 'cucumber 2 for 20', 'coffee 39.90', 'bananas 19.90/kg'];
+for (const x of ex) { const b = document.createElement('button'); b.textContent = x; b.onclick = () => { document.getElementById('line').value = x; custom = null; make(); }; document.getElementById('chips').appendChild(b); }
+document.getElementById('go').onclick = make;
+document.getElementById('line').addEventListener('keydown', e => { if (e.key === 'Enter') make(); });
+cv.onclick = () => { t0 = performance.now(); };
+document.getElementById('pick').onclick = () => document.getElementById('file').click();
+document.getElementById('file').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const im = new Image(); im.onload = () => { custom = im; make(); }; im.src = URL.createObjectURL(f);
+};
+document.getElementById('save').onclick = () => { const a = document.createElement('a'); a.download = 'store-screen.png'; a.href = cv.toDataURL('image/png'); a.click(); };
+make(); requestAnimationFrame(draw);
+</script>
+</body>
+</html>
