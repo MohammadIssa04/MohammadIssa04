@@ -30,7 +30,7 @@ and on one box under my desk that runs the whole house.
 ## Projects
 
 <p align="center">
-  <a href="https://mohammadissa04.github.io/MohammadIssa04/"><img src="assets/projects.gif" width="100%" alt="Previews of Smart Store Screen, Issa Music, Homelab and TV Home"></a>
+  <a href="https://mohammadissa04.github.io/MohammadIssa04/"><img src="assets/projects.webp" width="100%" alt="Previews of Smart Store Screen, Issa Music, Homelab and TV Home"></a>
 </p>
 
 <table>
