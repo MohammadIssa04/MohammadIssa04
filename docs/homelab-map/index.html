@@ -35,6 +35,12 @@
  #panel{min-height:280px}
  #panel h2{margin:0 0 4px;font-size:20px;font-weight:600} #panel .sub{color:var(--mut);margin:0 0 18px;line-height:1.5}
  .svc{display:block;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid var(--line);padding:12px 4px;color:inherit;font:inherit;cursor:pointer}
+ .svc{display:flex;gap:14px;align-items:center}
+ .mark{flex:none;display:inline-flex;align-items:center;justify-content:center;background:#0b0f14;border:1px solid var(--line);border-radius:8px;padding:5px}
+ .mark img{width:100%;height:100%;object-fit:contain}
+ .mark.plain svg{width:100%;height:100%}
+ .head{display:flex;gap:16px;align-items:center;margin-bottom:12px}
+ .head .tag{margin:4px 0 0}
  .svc b{display:block;font-weight:600} .svc span{color:var(--mut);font-size:14px}
  .svc:hover b,.svc:focus-visible b{color:var(--acc)} .svc:focus-visible{outline:none}
  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:6px}
@@ -59,7 +65,7 @@
  <div id="panel"></div>
 </div>
 <div id="detail" hidden></div>
-<footer><a href="../">Playground</a> &nbsp;·&nbsp; <a href="https://github.com/MohammadIssa04/homelab">Write-up on GitHub</a></footer>
+<footer><a href="../">Playground</a> &nbsp;·&nbsp; <a href="https://github.com/MohammadIssa04/homelab">Write-up on GitHub</a><br><small>Logos from the open Dashboard Icons collection. All names and logos belong to their respective owners.</small></footer>
 <script src="services.js"></script>
 <script>
 // 24x24 line icons
@@ -73,6 +79,12 @@ const ICON={
  book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M8 7h7"/>',
  server:'<rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/>'
 };
+const LOGO={jellyfin:'jellyfin.svg',arr:'radarr.svg',music:'navidrome.svg',agent:'claude-ai.svg',ha:'home-assistant.svg',n8n:'n8n.svg',syncthing:'syncthing.svg',vault:'vaultwarden.svg',pocketid:'pocket-id.svg',adguard:'adguard-home.svg',crowdsec:'crowdsec.svg',uptime:'uptime-kuma.svg',beszel:'beszel.svg',homepage:'homepage.png',ntfy:'ntfy.svg',aichat:'open-webui.svg',comfy:'comfyui.svg',kiwix:'kiwix.svg',hub:'proxmox.svg'};
+function mark(id,size,areaId){
+ const w=h('span',{className:'mark'});w.style.width=w.style.height=size+'px';
+ if(LOGO[id]){const i=h('img',{src:'logos/'+LOGO[id],alt:'',loading:'lazy'});w.append(i)}
+ else{const a=AREAS.find(x=>x.id===areaId);const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('viewBox','0 0 24 24');sv.setAttribute('class','ico');sv.innerHTML=ICON[a?a.i:'server'];w.append(sv);w.classList.add('plain')}
+ return w}
 const NS='http://www.w3.org/2000/svg',svg=document.getElementById('map'),panel=document.getElementById('panel');
 const home=document.getElementById('home'),detail=document.getElementById('detail');
 const cx=320,cy=280,R=205;
@@ -102,7 +114,7 @@ function showArea(a){
  AREAS.forEach(b=>{links[b.id].classList.toggle('on',b===a);nodes[b.id].classList.toggle('on',b===a)});
  panel.replaceChildren(h('h2',{textContent:a.n}),h('p',{className:'sub',textContent:a.t}));
  Object.entries(S).filter(([,s])=>s.a===a.id).forEach(([id,s])=>{
-  panel.append(h('button',{className:'svc',onclick:()=>go(id)},h('b',{textContent:s.n}),h('span',{textContent:s.tag})));
+  panel.append(h('button',{className:'svc',onclick:()=>go(id)},mark(id,32,s.a),h('div',{},h('b',{textContent:s.n}),h('span',{textContent:s.tag}))));
  });
 }
 function intro(){
@@ -115,8 +127,7 @@ function page(id){
  const rel=(s.rel||[]).filter(r=>S[r]);
  detail.replaceChildren(h('div',{className:'page'},
   h('button',{className:'back',onclick:()=>go(area?'area='+area.id:'')},'← '+(area?area.n:'Overview')),
-  h('h2',{textContent:s.n}),
-  h('div',{className:'tag',textContent:s.tag}),
+  h('div',{className:'head'},mark(id,56,s.a),h('div',{},h('h2',{textContent:s.n}),h('div',{className:'tag',textContent:s.tag}))),
   h('div',{className:'chip',textContent:area?area.n:'Host'}),
   h('h3',{textContent:'What it does'}),h('p',{textContent:s.what}),
   h('h3',{textContent:'Setup'}),h('ul',{},...s.facts.map(f=>h('li',{textContent:f}))),
