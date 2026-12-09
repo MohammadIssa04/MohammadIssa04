@@ -163,7 +163,42 @@ flowchart LR
 
 </details>
 
-## Tech
+## Tech stack
+
+**Languages**
+
+![Kotlin](https://img.shields.io/badge/Kotlin-111827?style=flat-square&logo=kotlin&logoColor=white)
+![Java](https://img.shields.io/badge/Java-111827?style=flat-square&logo=openjdk&logoColor=white)
+![Python](https://img.shields.io/badge/Python-111827?style=flat-square&logo=python&logoColor=white)
+
+**Android and TV**
+
+![Android](https://img.shields.io/badge/Android-111827?style=flat-square&logo=android&logoColor=white)
+![Android TV](https://img.shields.io/badge/Android_TV-111827?style=flat-square&logo=android&logoColor=white)
+![Jetpack Compose](https://img.shields.io/badge/Jetpack_Compose-111827?style=flat-square&logo=jetpackcompose&logoColor=white)
+![Material 3](https://img.shields.io/badge/Material_3-111827?style=flat-square&logo=materialdesign&logoColor=white)
+![Android Studio](https://img.shields.io/badge/Android_Studio-111827?style=flat-square&logo=androidstudio&logoColor=white)
+
+**Backend and AI**
+
+![FastAPI](https://img.shields.io/badge/FastAPI-111827?style=flat-square&logo=fastapi&logoColor=white)
+![FFmpeg](https://img.shields.io/badge/FFmpeg-111827?style=flat-square&logo=ffmpeg&logoColor=white)
+![Gemini API](https://img.shields.io/badge/Gemini_API-111827?style=flat-square&logo=googlegemini&logoColor=white)
+
+**Infrastructure**
+
+![Proxmox](https://img.shields.io/badge/Proxmox-111827?style=flat-square&logo=proxmox&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-111827?style=flat-square&logo=docker&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-111827?style=flat-square&logo=linux&logoColor=white)
+![Debian](https://img.shields.io/badge/Debian-111827?style=flat-square&logo=debian&logoColor=white)
+![Raspberry Pi](https://img.shields.io/badge/Raspberry_Pi-111827?style=flat-square&logo=raspberrypi&logoColor=white)
+![Tailscale](https://img.shields.io/badge/Tailscale-111827?style=flat-square&logo=tailscale&logoColor=white)
+![Home Assistant](https://img.shields.io/badge/Home_Assistant-111827?style=flat-square&logo=homeassistant&logoColor=white)
+
+**Tools**
+
+![Git](https://img.shields.io/badge/Git-111827?style=flat-square&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-111827?style=flat-square&logo=github&logoColor=white)
 
 <p align="center">
   <img src="https://skillicons.dev/icons?i=kotlin,androidstudio,java,python,fastapi,docker,linux,raspberrypi,git&perline=9" alt="Kotlin, Android Studio, Java, Python, FastAPI, Docker, Linux, Raspberry Pi, Git">
