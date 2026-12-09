@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="140" viewBox="0 0 880 140">
+<style>.v{font:700 28px 'Segoe UI',Ubuntu,sans-serif;fill:#f4f4f5}.l{font:13px 'Segoe UI',Ubuntu,sans-serif;fill:#a1a1aa}.h{font:600 14px 'Segoe UI',Ubuntu,sans-serif;fill:#e4e4e7}.t{font:12px ui-monospace,Consolas,monospace;fill:#71717a}</style>
+<rect x="1" y="1" width="878" height="138" rx="14" fill="#111113" stroke="#27272a" stroke-width="2"/>
+<circle cx="28" cy="30" r="6" fill="#22c55e"><animate attributeName="opacity" values="1;.35;1" dur="2s" repeatCount="indefinite"/></circle>
+<text x="44" y="35" class="h">Home server · All systems running</text>
+<text x="852" y="35" text-anchor="end" class="t">updated 12 Dec 14:05</text>
+<text x="28" y="78" class="v">42/42</text><text x="28" y="102" class="l">health checks up</text><text x="243" y="78" class="v">97.6%</text><text x="243" y="102" class="l">uptime last 24 h</text><text x="458" y="78" class="v">21</text><text x="458" y="102" class="l">services running</text><text x="673" y="78" class="v">18 days</text><text x="673" y="102" class="l">since last reboot</text>
+</svg>
