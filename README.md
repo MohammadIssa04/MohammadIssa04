@@ -37,7 +37,7 @@ and on one box under my desk that runs the whole house.
       Snap a photo, type a price, and a video ad goes live on the store's TV. Music and price labels too, all from one phone app and a Raspberry Pi. <a href="https://mohammadissa04.github.io/MohammadIssa04/store-screen/">Try it in your browser</a>.
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/MohammadIssa04/issa-music"><img src="assets/card-music.gif" alt="Issa Music"></a>
+      <a href="https://github.com/MohammadIssa04/issa-music"><img src="assets/card-music-app.gif" alt="Issa Music"></a>
       <h3><a href="https://github.com/MohammadIssa04/issa-music">Issa Music</a></h3>
       My own music app for the phone, the BMW iDrive screen and Android TV, streaming from my own server.
     </td>
