@@ -16,7 +16,7 @@ const HUB={n:'The Proxmox box',tag:'One quiet machine under the desk runs everyt
 const S={
  jellyfin:{a:'media',n:'Jellyfin (Issa Flix)',tag:'My family’s own streaming service.',
   what:'Jellyfin is where the family watches films and series. It works like a private Netflix: every TV, phone and laptop in the house can log in and play from the same library.',
-  facts:['The graphics card converts video on the fly, so any device can play any file.','A nightly job re-encodes big films into smaller files. That has saved about 700 GB so far.','It lives in the same container as the download stack, so everything media-related is in one place.','From outside the house you reach it only through my private VPN.'],
+  facts:['The graphics card converts video on the fly, so any device can play any file.','A nightly job re-encodes big films into smaller files. That has saved about 1 TB so far.','It lives in the same container as the download stack, so everything media-related is in one place.','From outside the house you reach it only through my private VPN.'],
   note:'Moving video conversion from the CPU to the GPU made it about 5.5× faster: a film takes around 30 minutes instead of 3–5 hours.',rel:['arr','music','tts']},
  arr:{a:'media',n:'The *arr stack',tag:'Finds, downloads and tidies new films and series by itself.',
   what:'A group of small tools that each do one job: Radarr and Sonarr keep track of films and series, Prowlarr is the search engine for them, Bazarr fetches subtitles, Seerr lets the family request things, Trailarr adds trailers, and qBittorrent does the downloading behind a VPN.',
