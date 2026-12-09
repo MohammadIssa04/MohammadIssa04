@@ -1,0 +1,48 @@
+name: Tic-tac-toe
+
+on:
+  issues:
+    types: [opened]
+
+concurrency:
+  group: tictactoe
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  play:
+    if: startsWith(github.event.issue.title, 'ttt|')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Play the move
+        id: play
+        env:
+          # The title is untrusted input: it only reaches the script through an env var
+          # and is validated there against a strict pattern.
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+        run: |
+          set +e
+          out=$(python3 game/ttt.py)
+          echo "msg=$out" >> "$GITHUB_OUTPUT"
+
+      - name: Commit the new board
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md game/state.json
+          git diff --cached --quiet || (git commit -m "Tic-tac-toe: update board" && git pull --rebase -q && git push)
+
+      - name: Answer and close the issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NUM: ${{ github.event.issue.number }}
+          MSG: ${{ steps.play.outputs.msg }}
+        run: |
+          gh issue comment "$NUM" --body "$MSG Go back to the [profile](https://github.com/${{ github.repository }}#play-tic-tac-toe-against-me) to see the board."
+          gh issue close "$NUM" --reason completed

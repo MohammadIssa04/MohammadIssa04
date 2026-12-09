@@ -54,7 +54,7 @@ and on one box under my desk that runs the whole house.
 
 ## Playground
 
-Two of my projects, made playable in your browser. Click a screen to try it.
+Things I built, made playable in your browser. Click a card to try it.
 
 <table>
   <tr>
@@ -67,6 +67,18 @@ Two of my projects, made playable in your browser. Click a screen to try it.
       <a href="https://mohammadissa04.github.io/MohammadIssa04/tv-home/"><img src="assets/card-tv.png" alt="TV Home demo"></a>
       <h3><a href="https://mohammadissa04.github.io/MohammadIssa04/tv-home/">TV Home</a></h3>
       My Android TV home screen. Steer it with the arrow keys like a remote and open the music player with synced lyrics.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top" align="center">
+      <a href="https://mohammadissa04.github.io/MohammadIssa04/homelab-map/"><img src="assets/card-map.svg" alt="Clickable homelab map"></a>
+      <h3><a href="https://mohammadissa04.github.io/MohammadIssa04/homelab-map/">Homelab Map</a></h3>
+      My home server as a map. Click an area to see what runs there and what it does.
+    </td>
+    <td width="50%" valign="top" align="center">
+      <a href="https://mohammadissa04.github.io/MohammadIssa04/server-defender/"><img src="assets/card-defender.svg" alt="Server Defender game"></a>
+      <h3><a href="https://mohammadissa04.github.io/MohammadIssa04/server-defender/">Server Defender</a></h3>
+      A tiny game: dodge the bots with the arrow keys or A and D. How long can you keep the break-ins at zero?
     </td>
   </tr>
 </table>
@@ -158,6 +170,22 @@ flowchart LR
 </p>
 
 <p align="center"><a href="https://mohammadissa04.github.io/MohammadIssa04/"><img src="assets/footer-terminal.svg" width="100%" alt="A terminal typing out who I am and what I build"></a></p>
+
+## Play tic-tac-toe against me
+
+Click a square. It opens a pre-filled issue, just press **Submit new issue**. A bot plays my move and this board updates in a few seconds.
+
+<!--TTT-START-->
+Your move. Click a square (you are ❌).
+
+| | | |
+|:-:|:-:|:-:|
+| [⬜](https://github.com/MohammadIssa04/MohammadIssa04/issues/new?title=ttt%7Cmove%7C0&body=Just+press+%22Submit+new+issue%22.+The+bot+plays+back+in+a+few+seconds.) | [⬜](https://github.com/MohammadIssa04/MohammadIssa04/issues/new?title=ttt%7Cmove%7C1&body=Just+press+%22Submit+new+issue%22.+The+bot+plays+back+in+a+few+seconds.) | [⬜](https://github.com/MohammadIssa04/MohammadIssa04/issues/new?title=ttt%7Cmove%7C2&body=Just+press+%22Submit+new+issue%22.+The+bot+plays+back+in+a+few+seconds.) |
+| [⬜](https://github.com/MohammadIssa04/MohammadIssa04/issues/new?title=ttt%7Cmove%7C3&body=Just+press+%22Submit+new+issue%22.+The+bot+plays+back+in+a+few+seconds.) | [⬜](https://github.com/MohammadIssa04/MohammadIssa04/issues/new?title=ttt%7Cmove%7C4&body=Just+press+%22Submit+new+issue%22.+The+bot+plays+back+in+a+few+seconds.) | [⬜](https://github.com/MohammadIssa04/MohammadIssa04/issues/new?title=ttt%7Cmove%7C5&body=Just+press+%22Submit+new+issue%22.+The+bot+plays+back+in+a+few+seconds.) |
+| [⬜](https://github.com/MohammadIssa04/MohammadIssa04/issues/new?title=ttt%7Cmove%7C6&body=Just+press+%22Submit+new+issue%22.+The+bot+plays+back+in+a+few+seconds.) | [⬜](https://github.com/MohammadIssa04/MohammadIssa04/issues/new?title=ttt%7Cmove%7C7&body=Just+press+%22Submit+new+issue%22.+The+bot+plays+back+in+a+few+seconds.) | [⬜](https://github.com/MohammadIssa04/MohammadIssa04/issues/new?title=ttt%7Cmove%7C8&body=Just+press+%22Submit+new+issue%22.+The+bot+plays+back+in+a+few+seconds.) |
+
+[🔄 New game](https://github.com/MohammadIssa04/MohammadIssa04/issues/new?title=ttt%7Cnew&body=Just+press+%22Submit+new+issue%22.+The+bot+plays+back+in+a+few+seconds.) · Score: you 0 · me 0 · draws 0
+<!--TTT-END-->
 
 ## Pac-Man eats my contributions
 

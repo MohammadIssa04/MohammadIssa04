@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Server Defender · Mohammad Issa</title>
+<meta name="description" content="A tiny browser game: dodge the bots that attack my server.">
+<meta name="theme-color" content="#0d1117">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Server Defender · Mohammad Issa">
+<meta property="og:description" content="A tiny browser game: dodge the bots that attack my server.">
+<meta name="twitter:card" content="summary">
+<style>
+ body{margin:0;background:#0d1117;color:#e5e7eb;font-family:"Segoe UI",system-ui,Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px}
+ h1{margin:0;font-size:clamp(24px,5vw,34px)} h1 span{color:#f97316}
+ p{margin:0;color:#9ca3af;text-align:center;max-width:480px}
+ canvas{width:min(480px,94vw);height:auto;aspect-ratio:3/4;background:#111a2b;border:1px solid #30363d;border-radius:16px;touch-action:none}
+ kbd{background:#161b22;border:1px solid #30363d;border-radius:5px;padding:1px 6px;color:#e5e7eb}
+ a{color:#f97316}
+</style></head><body>
+<h1>Server <span>Defender</span></h1>
+<p>1,300+ attacks hit my server every week and none got in. Dodge the bots with <kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd>. On a phone, drag.</p>
+<canvas id="c" width="480" height="640"></canvas>
+<p><a href="../">Back to the Playground</a></p>
+<script>
+const cv=document.getElementById('c'),g=cv.getContext('2d'),W=480,H=640,FLOOR=H-60,LANES=8,LW=W/LANES;
+// bright, high-contrast bots: coloured body + light face
+const KINDS=[{c:'#f85149',f:'#fff'},{c:'#f97316',f:'#fff'},{c:'#d946ef',f:'#fff'},{c:'#facc15',f:'#1f2937'}];
+let bots=[],fx=[],score=0,lives=3,time=0,spawn=0,hurt=0,state='menu',px=W/2,target=null,best=+localStorage.getItem('sd-best')||0;
+const keys={};
+function reset(){bots=[];fx=[];score=0;lives=3;time=0;spawn=0.6;hurt=0;px=W/2;target=null;state='play'}
+addEventListener('keydown',e=>{
+ const k=e.key.toLowerCase();
+ if(['arrowleft','arrowright','a','d',' '].includes(k))e.preventDefault();
+ keys[k]=true;target=null;
+ if(state!=='play'&&['enter',' ','arrowleft','arrowright','a','d'].includes(k))reset();
+});
+addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
+function pos(e){const r=cv.getBoundingClientRect();return (e.clientX-r.left)*W/r.width}
+let down=false;
+cv.addEventListener('pointerdown',e=>{if(state!=='play')reset();down=true;target=pos(e)});
+addEventListener('pointermove',e=>{if(down)target=pos(e)});
+addEventListener('pointerup',()=>{down=false});
+// Difficulty rises for ~40 s and then stays flat, so it never gets crazy.
+// Bots spawn in fixed lanes at random, never aimed at the player, and a row
+// never blocks neighbouring lanes, so there is always a gap to slip through.
+function add(){
+ const d=Math.min(time/40,1);
+ for(let tries=0;tries<6;tries++){
+  const lane=Math.random()*LANES|0;
+  if(bots.some(b=>Math.abs(b.lane-lane)<=1&&b.y<150))continue;
+  bots.push({lane,x:LW*lane+LW/2,y:-24,v:85+Math.random()*35+d*45,k:KINDS[Math.random()*KINDS.length|0],r:17});
+  return;
+ }
+}
+function drawBot(b){
+ g.save();g.translate(b.x,b.y);
+ g.shadowColor=b.k.c;g.shadowBlur=14;g.fillStyle=b.k.c;
+ g.beginPath();g.arc(0,0,b.r,0,7);g.fill();
+ g.shadowBlur=0;
+ g.strokeStyle=b.k.c;g.lineWidth=3;g.beginPath();g.moveTo(0,-b.r);g.lineTo(0,-b.r-8);g.stroke();
+ g.beginPath();g.arc(0,-b.r-9,3,0,7);g.fillStyle=b.k.f;g.fill();
+ g.fillStyle=b.k.f;g.fillRect(-9,-6,6,7);g.fillRect(3,-6,6,7);   // eyes
+ g.fillStyle=b.k.c;g.fillRect(-7,-4,2,3);g.fillRect(5,-4,2,3);
+ g.fillStyle=b.k.f;g.fillRect(-7,7,14,3);                         // mouth
+ g.restore();
+}
+function drawServer(x,y){
+ g.save();g.translate(x,y);
+ g.shadowColor='#3fb950';g.shadowBlur=14;
+ g.fillStyle='#1f6feb';g.beginPath();g.roundRect(-22,-18,44,36,6);g.fill();
+ g.shadowBlur=0;
+ g.fillStyle='#0b1220';g.fillRect(-16,-12,32,7);g.fillRect(-16,-2,32,7);g.fillRect(-16,8,32,5);
+ g.fillStyle='#3fb950';g.beginPath();g.arc(11,-8.5,2.4,0,7);g.fill();g.beginPath();g.arc(11,1.5,2.4,0,7);g.fill();
+ g.restore();
+}
+let last=performance.now();
+function loop(now){
+ const dt=Math.min((now-last)/1000,0.05);last=now;
+ g.clearRect(0,0,W,H);
+ g.strokeStyle='#1b2a44';g.lineWidth=1;for(let x=LW;x<W;x+=LW){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}
+ g.fillStyle='#1f6feb30';g.fillRect(0,FLOOR+24,W,H);
+ if(state==='play'){
+  time+=dt;hurt=Math.max(0,hurt-dt);
+  const dir=(keys['arrowright']||keys['d']?1:0)-(keys['arrowleft']||keys['a']?1:0);
+  if(dir)px+=dir*320*dt;
+  else if(target!==null){const dx=target-px;px+=Math.sign(dx)*Math.min(Math.abs(dx),440*dt)}
+  px=Math.max(26,Math.min(W-26,px));
+  spawn-=dt;if(spawn<=0){add();spawn=Math.max(0.8,1.2-time/100)}
+  for(let i=bots.length-1;i>=0;i--){const b=bots[i];b.y+=b.v*dt;
+   if(hurt<=0&&Math.abs(b.x-px)<b.r+14&&Math.abs(b.y-FLOOR)<b.r+13){
+    bots.splice(i,1);lives--;hurt=1.2;fx.push({x:px,y:FLOOR-34,a:1,txt:'breach!',c:'#ff7b72'});
+    if(lives<=0){state='over';if(score>best){best=score;localStorage.setItem('sd-best',best)}}
+   }else if(b.y>H+30){bots.splice(i,1);score++}
+  }
+ }
+ bots.forEach(drawBot);
+ if(state==='play'&&hurt>0&&Math.floor(hurt*10)%2)g.globalAlpha=.35;
+ drawServer(px,FLOOR);g.globalAlpha=1;
+ g.textAlign='center';g.font='12px sans-serif';g.fillStyle='#9ca3af';g.fillText('my server',px,FLOOR+36);
+ fx.forEach(f=>{g.globalAlpha=Math.max(f.a,0);g.fillStyle=f.c;g.font='bold 15px sans-serif';g.fillText(f.txt,f.x,f.y-(1-f.a)*30);f.a-=dt*1.5});
+ g.globalAlpha=1;fx=fx.filter(f=>f.a>0);
+ g.textAlign='left';g.fillStyle='#e5e7eb';g.font='bold 18px sans-serif';g.fillText('Dodged '+score,14,26);
+ g.textAlign='right';g.fillStyle='#ff7b72';g.fillText('♥ '.repeat(Math.max(lives,0)).trim(),W-14,26);
+ g.textAlign='center';
+ if(state!=='play'){
+  g.fillStyle='#000b';g.fillRect(0,0,W,H);g.fillStyle='#fff';g.font='bold 30px sans-serif';
+  g.fillText(state==='menu'?'Server Defender':'Breached!',W/2,H/2-30);
+  g.font='18px sans-serif';g.fillStyle='#f97316';
+  if(state==='over')g.fillText('You dodged '+score,W/2,H/2+6);
+  g.fillStyle='#9ca3af';g.fillText('Best: '+best,W/2,H/2+34);
+  g.fillText('Press a key or tap to '+(state==='menu'?'start':'try again'),W/2,H/2+66);
+ }
+ requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body></html>
