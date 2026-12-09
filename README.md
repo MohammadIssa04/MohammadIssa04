@@ -171,22 +171,6 @@ flowchart LR
 
 <p align="center"><a href="https://mohammadissa04.github.io/MohammadIssa04/"><img src="assets/footer-terminal.svg" width="100%" alt="A terminal typing out who I am and what I build"></a></p>
 
-## Play tic-tac-toe against me
-
-Click a square. It opens a pre-filled issue, just press **Submit new issue**. A bot plays my move and this board updates in a few seconds.
-
-<!--TTT-START-->
-Your move. Click a square (you are ❌).
-
-| | | |
-|:-:|:-:|:-:|
-| [⬜](https://github.com/MohammadIssa04/MohammadIssa04/issues/new?title=ttt%7Cmove%7C0&body=Just+press+%22Submit+new+issue%22.+The+bot+plays+back+in+a+few+seconds.) | [⬜](https://github.com/MohammadIssa04/MohammadIssa04/issues/new?title=ttt%7Cmove%7C1&body=Just+press+%22Submit+new+issue%22.+The+bot+plays+back+in+a+few+seconds.) | [⬜](https://github.com/MohammadIssa04/MohammadIssa04/issues/new?title=ttt%7Cmove%7C2&body=Just+press+%22Submit+new+issue%22.+The+bot+plays+back+in+a+few+seconds.) |
-| [⬜](https://github.com/MohammadIssa04/MohammadIssa04/issues/new?title=ttt%7Cmove%7C3&body=Just+press+%22Submit+new+issue%22.+The+bot+plays+back+in+a+few+seconds.) | [⬜](https://github.com/MohammadIssa04/MohammadIssa04/issues/new?title=ttt%7Cmove%7C4&body=Just+press+%22Submit+new+issue%22.+The+bot+plays+back+in+a+few+seconds.) | [⬜](https://github.com/MohammadIssa04/MohammadIssa04/issues/new?title=ttt%7Cmove%7C5&body=Just+press+%22Submit+new+issue%22.+The+bot+plays+back+in+a+few+seconds.) |
-| [⬜](https://github.com/MohammadIssa04/MohammadIssa04/issues/new?title=ttt%7Cmove%7C6&body=Just+press+%22Submit+new+issue%22.+The+bot+plays+back+in+a+few+seconds.) | [⬜](https://github.com/MohammadIssa04/MohammadIssa04/issues/new?title=ttt%7Cmove%7C7&body=Just+press+%22Submit+new+issue%22.+The+bot+plays+back+in+a+few+seconds.) | [⬜](https://github.com/MohammadIssa04/MohammadIssa04/issues/new?title=ttt%7Cmove%7C8&body=Just+press+%22Submit+new+issue%22.+The+bot+plays+back+in+a+few+seconds.) |
-
-[🔄 New game](https://github.com/MohammadIssa04/MohammadIssa04/issues/new?title=ttt%7Cnew&body=Just+press+%22Submit+new+issue%22.+The+bot+plays+back+in+a+few+seconds.) · Score: you 0 · me 0 · draws 0
-<!--TTT-END-->
-
 ## Pac-Man eats my contributions
 
 <picture>
