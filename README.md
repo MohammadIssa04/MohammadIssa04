@@ -6,14 +6,14 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&pause=1000&center=true&vCenter=true&width=720&lines=I+build+apps+people+use+every+day;Android+%E2%80%A2+Android+TV+%E2%80%A2+BMW+iDrive;One+home+server%2C+~20+self-hosted+services&color=F97316">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&pause=1000&center=true&vCenter=true&width=720&lines=I+build+apps+people+use+every+day;Android+%E2%80%A2+Android+TV+%E2%80%A2+BMW+iDrive;One+home+server%2C+~20+self-hosted+services&color=C2410C" alt="I build apps people use every day">
+  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&pause=1000&center=true&vCenter=true&width=720&lines=I+build+apps+people+use+every+day;Android+%E2%80%A2+Android+TV+%E2%80%A2+BMW+iDrive;One+home+server%2C+~20+self-hosted+services&color=E4E4E7">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&pause=1000&center=true&vCenter=true&width=720&lines=I+build+apps+people+use+every+day;Android+%E2%80%A2+Android+TV+%E2%80%A2+BMW+iDrive;One+home+server%2C+~20+self-hosted+services&color=3F3F46" alt="I build apps people use every day">
 </picture>
 
-<a href="https://github.com/MohammadIssa04/smart-store-screen"><img src="https://img.shields.io/badge/Smart_Store_Screen-111827?style=for-the-badge&logo=raspberrypi&logoColor=white" alt="Smart Store Screen"></a>
-<a href="https://github.com/MohammadIssa04/issa-music"><img src="https://img.shields.io/badge/Issa_Music-111827?style=for-the-badge&logo=applemusic&logoColor=white" alt="Issa Music"></a>
-<a href="https://github.com/MohammadIssa04/homelab"><img src="https://img.shields.io/badge/Homelab-111827?style=for-the-badge&logo=proxmox&logoColor=white" alt="Homelab"></a>
-<a href="https://github.com/MohammadIssa04/tv-home"><img src="https://img.shields.io/badge/TV_Home-111827?style=for-the-badge&logo=androidstudio&logoColor=white" alt="TV Home"></a>
+<a href="https://github.com/MohammadIssa04/smart-store-screen"><img src="https://img.shields.io/badge/Smart_Store_Screen-18181b?style=for-the-badge&logo=raspberrypi&logoColor=d4d4d8" alt="Smart Store Screen"></a>
+<a href="https://github.com/MohammadIssa04/issa-music"><img src="https://img.shields.io/badge/Issa_Music-18181b?style=for-the-badge&logo=applemusic&logoColor=d4d4d8" alt="Issa Music"></a>
+<a href="https://github.com/MohammadIssa04/homelab"><img src="https://img.shields.io/badge/Homelab-18181b?style=for-the-badge&logo=proxmox&logoColor=d4d4d8" alt="Homelab"></a>
+<a href="https://github.com/MohammadIssa04/tv-home"><img src="https://img.shields.io/badge/TV_Home-18181b?style=for-the-badge&logo=androidstudio&logoColor=d4d4d8" alt="TV Home"></a>
 
 </div>
 
@@ -54,37 +54,17 @@ and on one box under my desk that runs the whole house.
 
 ## Playground
 
-Things I built, made playable in your browser. Click a card to try it.
+Things I built, made playable in your browser.
 
-<table>
-  <tr>
-    <td width="50%" valign="top" align="center">
-      <a href="https://mohammadissa04.github.io/MohammadIssa04/store-screen/"><img src="assets/store-screen.svg" alt="Store Screen demo"></a>
-      <h3><a href="https://mohammadissa04.github.io/MohammadIssa04/store-screen/">Store Ad Maker</a></h3>
-      Type a product and a price, like <code>tomatoes 29.90/kg</code>, and get an ad like the ones on the TV in the store.
-    </td>
-    <td width="50%" valign="top" align="center">
-      <a href="https://mohammadissa04.github.io/MohammadIssa04/tv-home/"><img src="assets/card-tv.png" alt="TV Home demo"></a>
-      <h3><a href="https://mohammadissa04.github.io/MohammadIssa04/tv-home/">TV Home</a></h3>
-      My Android TV home screen. Steer it with the arrow keys like a remote and open the music player with synced lyrics.
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top" align="center">
-      <a href="https://mohammadissa04.github.io/MohammadIssa04/homelab-map/"><img src="assets/card-map.svg" alt="Clickable homelab map"></a>
-      <h3><a href="https://mohammadissa04.github.io/MohammadIssa04/homelab-map/">Homelab Map</a></h3>
-      My home server as a map. Click an area to see what runs there and what it does.
-    </td>
-    <td width="50%" valign="top" align="center">
-      <a href="https://mohammadissa04.github.io/MohammadIssa04/server-defender/"><img src="assets/card-defender.svg" alt="Server Defender game"></a>
-      <h3><a href="https://mohammadissa04.github.io/MohammadIssa04/server-defender/">Server Defender</a></h3>
-      A tiny game: dodge the bots with the arrow keys or A and D. How long can you keep the break-ins at zero?
-    </td>
-  </tr>
-</table>
+| | |
+|---|---|
+| [**Store Ad Maker**](https://mohammadissa04.github.io/MohammadIssa04/store-screen/) | Type a product and a price, get an ad like the ones on the store TV. |
+| [**TV Home**](https://mohammadissa04.github.io/MohammadIssa04/tv-home/) | My Android TV home screen. Steer it with the arrow keys like a remote. |
+| [**Homelab Map**](https://mohammadissa04.github.io/MohammadIssa04/homelab-map/) | My home server as a map. Click an area to see what runs there. |
+| [**Server Defender**](https://mohammadissa04.github.io/MohammadIssa04/server-defender/) | A tiny game: dodge the bots with the arrow keys or A and D. |
 
 <p align="center">
-  <a href="https://mohammadissa04.github.io/MohammadIssa04/"><img src="https://img.shields.io/badge/Open_the_Playground-F97316?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Open the Playground"></a>
+  <a href="https://mohammadissa04.github.io/MohammadIssa04/"><img src="https://img.shields.io/badge/Open_the_Playground-18181b?style=for-the-badge&logo=googlechrome&logoColor=d4d4d8" alt="Open the Playground"></a>
 </p>
 
 ## How a price becomes an ad
@@ -167,38 +147,38 @@ flowchart LR
 
 **Languages**
 
-![Kotlin](https://img.shields.io/badge/Kotlin-111827?style=flat-square&logo=kotlin&logoColor=white)
-![Java](https://img.shields.io/badge/Java-111827?style=flat-square&logo=openjdk&logoColor=white)
-![Python](https://img.shields.io/badge/Python-111827?style=flat-square&logo=python&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-18181b?style=flat-square&logo=kotlin&logoColor=d4d4d8)
+![Java](https://img.shields.io/badge/Java-18181b?style=flat-square&logo=openjdk&logoColor=d4d4d8)
+![Python](https://img.shields.io/badge/Python-18181b?style=flat-square&logo=python&logoColor=d4d4d8)
 
 **Android and TV**
 
-![Android](https://img.shields.io/badge/Android-111827?style=flat-square&logo=android&logoColor=white)
-![Android TV](https://img.shields.io/badge/Android_TV-111827?style=flat-square&logo=android&logoColor=white)
-![Jetpack Compose](https://img.shields.io/badge/Jetpack_Compose-111827?style=flat-square&logo=jetpackcompose&logoColor=white)
-![Material 3](https://img.shields.io/badge/Material_3-111827?style=flat-square&logo=materialdesign&logoColor=white)
-![Android Studio](https://img.shields.io/badge/Android_Studio-111827?style=flat-square&logo=androidstudio&logoColor=white)
+![Android](https://img.shields.io/badge/Android-18181b?style=flat-square&logo=android&logoColor=d4d4d8)
+![Android TV](https://img.shields.io/badge/Android_TV-18181b?style=flat-square&logo=android&logoColor=d4d4d8)
+![Jetpack Compose](https://img.shields.io/badge/Jetpack_Compose-18181b?style=flat-square&logo=jetpackcompose&logoColor=d4d4d8)
+![Material 3](https://img.shields.io/badge/Material_3-18181b?style=flat-square&logo=materialdesign&logoColor=d4d4d8)
+![Android Studio](https://img.shields.io/badge/Android_Studio-18181b?style=flat-square&logo=androidstudio&logoColor=d4d4d8)
 
 **Backend and AI**
 
-![FastAPI](https://img.shields.io/badge/FastAPI-111827?style=flat-square&logo=fastapi&logoColor=white)
-![FFmpeg](https://img.shields.io/badge/FFmpeg-111827?style=flat-square&logo=ffmpeg&logoColor=white)
-![Gemini API](https://img.shields.io/badge/Gemini_API-111827?style=flat-square&logo=googlegemini&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-18181b?style=flat-square&logo=fastapi&logoColor=d4d4d8)
+![FFmpeg](https://img.shields.io/badge/FFmpeg-18181b?style=flat-square&logo=ffmpeg&logoColor=d4d4d8)
+![Gemini API](https://img.shields.io/badge/Gemini_API-18181b?style=flat-square&logo=googlegemini&logoColor=d4d4d8)
 
 **Infrastructure**
 
-![Proxmox](https://img.shields.io/badge/Proxmox-111827?style=flat-square&logo=proxmox&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-111827?style=flat-square&logo=docker&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-111827?style=flat-square&logo=linux&logoColor=white)
-![Debian](https://img.shields.io/badge/Debian-111827?style=flat-square&logo=debian&logoColor=white)
-![Raspberry Pi](https://img.shields.io/badge/Raspberry_Pi-111827?style=flat-square&logo=raspberrypi&logoColor=white)
-![Tailscale](https://img.shields.io/badge/Tailscale-111827?style=flat-square&logo=tailscale&logoColor=white)
-![Home Assistant](https://img.shields.io/badge/Home_Assistant-111827?style=flat-square&logo=homeassistant&logoColor=white)
+![Proxmox](https://img.shields.io/badge/Proxmox-18181b?style=flat-square&logo=proxmox&logoColor=d4d4d8)
+![Docker](https://img.shields.io/badge/Docker-18181b?style=flat-square&logo=docker&logoColor=d4d4d8)
+![Linux](https://img.shields.io/badge/Linux-18181b?style=flat-square&logo=linux&logoColor=d4d4d8)
+![Debian](https://img.shields.io/badge/Debian-18181b?style=flat-square&logo=debian&logoColor=d4d4d8)
+![Raspberry Pi](https://img.shields.io/badge/Raspberry_Pi-18181b?style=flat-square&logo=raspberrypi&logoColor=d4d4d8)
+![Tailscale](https://img.shields.io/badge/Tailscale-18181b?style=flat-square&logo=tailscale&logoColor=d4d4d8)
+![Home Assistant](https://img.shields.io/badge/Home_Assistant-18181b?style=flat-square&logo=homeassistant&logoColor=d4d4d8)
 
 **Tools**
 
-![Git](https://img.shields.io/badge/Git-111827?style=flat-square&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-111827?style=flat-square&logo=github&logoColor=white)
+![Git](https://img.shields.io/badge/Git-18181b?style=flat-square&logo=git&logoColor=d4d4d8)
+![GitHub](https://img.shields.io/badge/GitHub-18181b?style=flat-square&logo=github&logoColor=d4d4d8)
 
 <p align="center">
   <img src="https://skillicons.dev/icons?i=kotlin,androidstudio,java,python,fastapi,docker,linux,raspberrypi,git&perline=9" alt="Kotlin, Android Studio, Java, Python, FastAPI, Docker, Linux, Raspberry Pi, Git">
@@ -206,14 +186,14 @@ flowchart LR
 
 <p align="center"><a href="https://mohammadissa04.github.io/MohammadIssa04/"><img src="assets/footer-terminal.svg" width="100%" alt="A terminal typing out who I am and what I build"></a></p>
 
-## Pac-Man eats my contributions
+## Contributions
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MohammadIssa04/MohammadIssa04/output/pacman-contribution-graph-dark.svg">
-  <img alt="Pac-Man eating my contribution graph" src="https://raw.githubusercontent.com/MohammadIssa04/MohammadIssa04/output/pacman-contribution-graph.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MohammadIssa04/MohammadIssa04/output/snake-dark.svg">
+  <img alt="A snake eating my contribution graph" src="https://raw.githubusercontent.com/MohammadIssa04/MohammadIssa04/output/snake.svg">
 </picture>
 
 <p align="center">
-  <a href="https://github.com/MohammadIssa04?tab=followers"><img src="https://img.shields.io/badge/Follow_me-111827?style=for-the-badge&logo=github&logoColor=white" alt="Follow me"></a>
-  <a href="https://github.com/MohammadIssa04?tab=repositories"><img src="https://img.shields.io/badge/All_projects-F97316?style=for-the-badge&logo=github&logoColor=white" alt="All projects"></a>
+  <a href="https://github.com/MohammadIssa04?tab=followers"><img src="https://img.shields.io/badge/Follow_me-18181b?style=for-the-badge&logo=github&logoColor=d4d4d8" alt="Follow me"></a>
+  <a href="https://github.com/MohammadIssa04?tab=repositories"><img src="https://img.shields.io/badge/All_projects-18181b?style=for-the-badge&logo=github&logoColor=d4d4d8" alt="All projects"></a>
 </p>

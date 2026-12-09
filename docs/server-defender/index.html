@@ -9,11 +9,11 @@
 <meta name="twitter:card" content="summary">
 <style>
  body{margin:0;background:#0d1117;color:#e5e7eb;font-family:"Segoe UI",system-ui,Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px}
- h1{margin:0;font-size:clamp(24px,5vw,34px)} h1 span{color:#f97316}
+ h1{margin:0;font-size:clamp(24px,5vw,34px)} h1 span{color:#a1a1aa}
  p{margin:0;color:#9ca3af;text-align:center;max-width:480px}
  canvas{width:min(480px,94vw);height:auto;aspect-ratio:3/4;background:#111a2b;border:1px solid #30363d;border-radius:16px;touch-action:none}
  kbd{background:#161b22;border:1px solid #30363d;border-radius:5px;padding:1px 6px;color:#e5e7eb}
- a{color:#f97316}
+ a{color:#d4d4d8}
 </style></head><body>
 <h1>Server <span>Defender</span></h1>
 <p>1,300+ attacks hit my server every week and none got in. Dodge the bots with <kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd>. On a phone, drag.</p>
@@ -103,7 +103,7 @@ function loop(now){
  if(state!=='play'){
   g.fillStyle='#000b';g.fillRect(0,0,W,H);g.fillStyle='#fff';g.font='bold 30px sans-serif';
   g.fillText(state==='menu'?'Server Defender':'Breached!',W/2,H/2-30);
-  g.font='18px sans-serif';g.fillStyle='#f97316';
+  g.font='18px sans-serif';g.fillStyle='#d4d4d8';
   if(state==='over')g.fillText('You dodged '+score,W/2,H/2+6);
   g.fillStyle='#9ca3af';g.fillText('Best: '+best,W/2,H/2+34);
   g.fillText('Press a key or tap to '+(state==='menu'?'start':'try again'),W/2,H/2+66);

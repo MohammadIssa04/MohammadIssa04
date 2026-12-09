@@ -8,7 +8,7 @@
 <meta property="og:description" content="An interactive map of my self-hosted home server: 20+ services on one Proxmox box.">
 <meta name="twitter:card" content="summary">
 <style>
- :root{--acc:#f97316;--bg:#0b0f14;--panel:#121820;--line:#243040;--text:#e6edf3;--mut:#8b98a8}
+ :root{--acc:#d4d4d8;--bg:#0b0f14;--panel:#121820;--line:#243040;--text:#e6edf3;--mut:#8b98a8}
  *{box-sizing:border-box}
  body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;min-height:100vh;padding:40px 20px 48px}
  header{max-width:1000px;margin:0 auto 28px;border-bottom:1px solid var(--line);padding-bottom:18px}
@@ -23,13 +23,13 @@
  .node{cursor:pointer;outline:none}
  .node circle{fill:var(--panel);stroke:var(--line);stroke-width:1.5;transition:stroke .15s,fill .15s}
  .node:hover circle,.node:focus-visible circle{stroke:var(--acc)}
- .node.on circle{fill:#1a2430;stroke:var(--acc);stroke-width:2}
+ .node.on circle{fill:#27272a;stroke:var(--acc);stroke-width:2}
  .node text{fill:var(--text);text-anchor:middle;pointer-events:none;font-size:13px;font-weight:500}
  .ico{fill:none;stroke:var(--mut);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
  .node.on .ico,.node:hover .ico,.hub .ico{stroke:var(--acc)}
  .hub{cursor:pointer;outline:none}
  .hub circle{fill:var(--panel);stroke:var(--acc);stroke-width:2}
- .hub:hover circle,.hub:focus-visible circle{fill:#1a2430}
+ .hub:hover circle,.hub:focus-visible circle{fill:#27272a}
  .hub text{fill:var(--text);text-anchor:middle;font-weight:600;font-size:14px;pointer-events:none}
  #panel,.page{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px}
  #panel{min-height:280px}
@@ -54,7 +54,7 @@
  .page h3{margin:26px 0 8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);font-weight:600}
  .page p{line-height:1.65;margin:0}
  .page ul{margin:0;padding-left:20px;line-height:1.7}
- .note{border-left:2px solid var(--acc);padding:4px 0 4px 14px;line-height:1.6;color:#c9d4e0}
+ .note{border-left:2px solid #52525b;padding:4px 0 4px 14px;line-height:1.6;color:#c9d4e0}
  .rel{display:flex;gap:8px;flex-wrap:wrap}
  .rel button{background:transparent;border:1px solid var(--line);border-radius:4px;padding:6px 14px;color:inherit;font:inherit;font-size:14px;cursor:pointer}
  .rel button:hover{border-color:var(--acc);color:var(--acc)}

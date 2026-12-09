@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="408" viewBox="0 0 1000 408">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="408" viewBox="0 0 1000 408"><defs><filter id="mono"><feColorMatrix type="saturate" values="0"/></filter></defs><g filter="url(#mono)">
 <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e1b4b"/></linearGradient></defs>
 <rect width="1000" height="408" rx="16" fill="url(#g)" stroke="#334155" stroke-width="2"/>
 <rect width="1000" height="40" rx="16" fill="#111827"/><rect y="24" width="1000" height="16" fill="#111827"/>
@@ -16,4 +16,4 @@
 <text x="40" y="318" clip-path="url(#c8)" fill="#e5e7eb" font-family="Consolas,Menlo,monospace" font-size="18" xml:space="preserve"><tspan fill="#f97316">❯ </tspan>open playground</text><clipPath id="c9"><rect x="40" y="326" height="30" width="0"><animate attributeName="width" values="0;0;514;514;0" keyTimes="0;0.5132;0.5136;0.97;1" dur="22.0s" repeatCount="indefinite"/></rect></clipPath>
 <text x="40" y="348" clip-path="url(#c9)" fill="#22c55e" font-family="Consolas,Menlo,monospace" font-size="18" xml:space="preserve"><tspan fill="#22c55e">✓ </tspan>opening the playground… click this terminal</text>
 <text x="40" y="378" fill="#f97316" font-family="Consolas,Menlo,monospace" font-size="18">❯ <tspan fill="#e5e7eb">█<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.5;.5;1" dur="1s" repeatCount="indefinite"/></tspan></text>
-</svg>
+</g></svg>
