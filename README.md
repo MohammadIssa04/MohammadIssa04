@@ -29,27 +29,27 @@ and on one box under my desk that runs the whole house.
 
 ## Projects
 
+<p align="center">
+  <a href="https://mohammadissa04.github.io/MohammadIssa04/"><img src="assets/projects.gif" width="100%" alt="Previews of Smart Store Screen, Issa Music, Homelab and TV Home"></a>
+</p>
+
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://mohammadissa04.github.io/MohammadIssa04/store-screen/"><img src="assets/card-store-s.gif" alt="Smart Store Screen"></a>
       <h3><a href="https://github.com/MohammadIssa04/smart-store-screen">Smart Store Screen</a></h3>
       Snap a photo, type a price, and a video ad goes live on the store's TV. Music and price labels too, all from one phone app and a Raspberry Pi. <a href="https://mohammadissa04.github.io/MohammadIssa04/store-screen/">Try it in your browser</a>.
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/MohammadIssa04/issa-music"><img src="assets/card-music-s.gif" alt="Issa Music"></a>
       <h3><a href="https://github.com/MohammadIssa04/issa-music">Issa Music</a></h3>
       My own music app for the phone, the BMW iDrive screen and Android TV, streaming from my own server.
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/MohammadIssa04/homelab"><img src="assets/card-homelab.svg?v=6" alt="Homelab"></a>
       <h3><a href="https://github.com/MohammadIssa04/homelab">Homelab</a></h3>
       A Proxmox server with about 20 services: media, smart home, files, backups and monitoring.
     </td>
     <td width="50%" valign="top">
-      <a href="https://mohammadissa04.github.io/MohammadIssa04/tv-home/"><img src="assets/card-tv-s.gif" alt="TV Home"></a>
       <h3><a href="https://github.com/MohammadIssa04/tv-home">TV Home</a></h3>
       A fast home screen for Android TV with a clock, weather, now playing and synced lyrics. <a href="https://mohammadissa04.github.io/MohammadIssa04/tv-home/">Try it in your browser</a>.
     </td>
