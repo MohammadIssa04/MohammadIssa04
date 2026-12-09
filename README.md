@@ -44,7 +44,7 @@ and on one box under my desk that runs the whole house.
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/MohammadIssa04/homelab"><img src="assets/card-homelab.svg?v=3" alt="Homelab"></a>
+      <a href="https://github.com/MohammadIssa04/homelab"><img src="assets/card-homelab.svg?v=4" alt="Homelab"></a>
       <h3><a href="https://github.com/MohammadIssa04/homelab">Homelab</a></h3>
       A Proxmox server with about 20 services: media, smart home, files, backups and monitoring.
     </td>
