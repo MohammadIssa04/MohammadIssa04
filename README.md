@@ -23,6 +23,10 @@ I build things I use myself, then polish them until the rest of the family uses 
 My code runs on a TV in a real grocery store every day, on my BMW's iDrive screen, on the TV at home
 and on one box under my desk that runs the whole house.
 
+<p align="center">
+  <a href="https://github.com/MohammadIssa04/homelab"><img src="https://raw.githubusercontent.com/MohammadIssa04/MohammadIssa04/status/status.svg" width="100%" alt="Live status of my home server, updated every hour"></a>
+</p>
+
 ## Projects
 
 <table>
