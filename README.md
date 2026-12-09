@@ -188,7 +188,7 @@ flowchart LR
   <img src="https://skillicons.dev/icons?i=kotlin,androidstudio,java,python,fastapi,docker,linux,raspberrypi,git&perline=9" alt="Kotlin, Android Studio, Java, Python, FastAPI, Docker, Linux, Raspberry Pi, Git">
 </p>
 
-<p align="center"><a href="https://mohammadissa04.github.io/MohammadIssa04/"><img src="assets/footer-terminal.svg" width="100%" alt="A terminal typing out who I am and what I build"></a></p>
+<p align="center"><a href="https://mohammadissa04.github.io/MohammadIssa04/"><img src="https://raw.githubusercontent.com/MohammadIssa04/MohammadIssa04/status/terminal.svg" width="100%" alt="A terminal typing out who I am and what I build"></a></p>
 
 ## Contributions
 
