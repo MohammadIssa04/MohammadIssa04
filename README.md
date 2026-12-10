@@ -14,14 +14,15 @@
 <a href="https://github.com/MohammadIssa04/issa-music"><img src="https://img.shields.io/badge/Issa_Music-18181b?style=for-the-badge&logo=applemusic&logoColor=d4d4d8" alt="Issa Music"></a>
 <a href="https://github.com/MohammadIssa04/homelab"><img src="https://img.shields.io/badge/Homelab-18181b?style=for-the-badge&logo=proxmox&logoColor=d4d4d8" alt="Homelab"></a>
 <a href="https://github.com/MohammadIssa04/tv-home"><img src="https://img.shields.io/badge/TV_Home-18181b?style=for-the-badge&logo=androidstudio&logoColor=d4d4d8" alt="TV Home"></a>
+<a href="https://github.com/MohammadIssa04/issa-wave"><img src="https://img.shields.io/badge/Issa_Wave-18181b?style=for-the-badge&logo=discord&logoColor=d4d4d8" alt="Issa Wave"></a>
 
 </div>
 
 ## About me
 
 I build things I use myself, then polish them until the rest of the family uses them too.
-My code runs on a TV in a real grocery store every day, on my BMW's iDrive screen, on the TV at home
-and on one box under my desk that runs the whole house.
+My code runs on a TV in a real grocery store every day, on my BMW's iDrive screen, on the TV at home,
+in my Discord server and on one box under my desk that runs the whole house.
 
 <p align="center">
   <a href="https://github.com/MohammadIssa04/homelab"><img src="https://raw.githubusercontent.com/MohammadIssa04/MohammadIssa04/status/status.svg" width="100%" alt="Live status of my home server, updated every hour"></a>
@@ -52,6 +53,13 @@ and on one box under my desk that runs the whole house.
     <td width="50%" valign="top">
       <h3><a href="https://github.com/MohammadIssa04/tv-home">TV Home</a></h3>
       A fast home screen for Android TV with a clock, weather, now playing and synced lyrics. <a href="https://mohammadissa04.github.io/MohammadIssa04/tv-home/">Try it in your browser</a>.
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <h3><a href="https://github.com/MohammadIssa04/issa-wave">Issa Wave</a></h3>
+      <a href="https://github.com/MohammadIssa04/issa-wave"><img src="https://raw.githubusercontent.com/MohammadIssa04/issa-wave/HEAD/assets/banner.gif" width="100%" alt="Issa Wave banner"></a><br>
+      My own Discord music bot with a live Now Playing card, a queue, autoplay and zero chat spam. Locked down and running in Docker on my home server.
     </td>
   </tr>
 </table>
@@ -104,6 +112,14 @@ flowchart LR
 <br>
 
 <img src="https://raw.githubusercontent.com/MohammadIssa04/tv-home/HEAD/images/music.png" width="640" alt="Now playing with lyrics">
+
+</details>
+
+<details>
+<summary><b>Issa Wave, the Now Playing card</b></summary>
+<br>
+
+<img src="https://raw.githubusercontent.com/MohammadIssa04/issa-wave/HEAD/assets/now-playing.svg" width="600" alt="Issa Wave Now Playing card with progress bar and control buttons">
 
 </details>
 
@@ -168,6 +184,7 @@ flowchart LR
 ![FastAPI](https://img.shields.io/badge/FastAPI-18181b?style=flat-square&logo=fastapi&logoColor=d4d4d8)
 ![FFmpeg](https://img.shields.io/badge/FFmpeg-18181b?style=flat-square&logo=ffmpeg&logoColor=d4d4d8)
 ![Gemini API](https://img.shields.io/badge/Gemini_API-18181b?style=flat-square&logo=googlegemini&logoColor=d4d4d8)
+![discord.py](https://img.shields.io/badge/discord.py-18181b?style=flat-square&logo=discord&logoColor=d4d4d8)
 
 **Infrastructure**
 
