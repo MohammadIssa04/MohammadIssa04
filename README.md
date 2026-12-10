@@ -31,7 +31,7 @@ in my Discord server and on one box under my desk that runs the whole house.
 ## Projects
 
 <p align="center">
-  <a href="https://mohammadissa04.github.io/MohammadIssa04/"><img src="assets/projects.webp" width="100%" alt="Previews of Smart Store Screen, Issa Music, Homelab and TV Home"></a>
+  <a href="https://mohammadissa04.github.io/MohammadIssa04/"><img src="assets/projects.webp?v=2" width="100%" alt="Previews of Smart Store Screen, Issa Music, Homelab, TV Home and Issa Wave"></a>
 </p>
 
 <table>
@@ -58,7 +58,6 @@ in my Discord server and on one box under my desk that runs the whole house.
   <tr>
     <td colspan="2" valign="top">
       <h3><a href="https://github.com/MohammadIssa04/issa-wave">Issa Wave</a></h3>
-      <a href="https://github.com/MohammadIssa04/issa-wave"><img src="https://raw.githubusercontent.com/MohammadIssa04/issa-wave/HEAD/assets/banner.gif" width="100%" alt="Issa Wave banner"></a><br>
       My own Discord music bot with a live Now Playing card, a queue, autoplay and zero chat spam. Locked down and running in Docker on my home server.
     </td>
   </tr>
