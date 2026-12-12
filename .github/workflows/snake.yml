@@ -25,5 +25,7 @@ jobs:
         with:
           target_branch: output
           build_dir: dist
+          author: Mohammad Issa <333037174+MohammadIssa04@users.noreply.github.com>
+          committer: Mohammad Issa <333037174+MohammadIssa04@users.noreply.github.com>
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
